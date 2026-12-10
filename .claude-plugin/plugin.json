@@ -1,0 +1,14 @@
+{
+  "name": "tracking",
+  "displayName": "claude-tracking",
+  "version": "0.1.0",
+  "description": "Audit GA4, Google Tag Manager, Meta Pixel / Conversions API, TikTok, Clarity and PostHog from real network evidence. Graded by the network, not by guesses.",
+  "author": {
+    "name": "Victor Vazquez",
+    "url": "https://github.com/vvazquezcolina"
+  },
+  "homepage": "https://github.com/vvazquezcolina/claude-tracking",
+  "repository": "https://github.com/vvazquezcolina/claude-tracking",
+  "license": "MIT",
+  "keywords": ["analytics", "ga4", "google-tag-manager", "meta-pixel", "conversions-api", "tiktok-pixel", "clarity", "posthog", "tracking-audit", "playwright"]
+}

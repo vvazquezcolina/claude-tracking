@@ -1,0 +1,16 @@
+{
+  "name": "claude-tracking",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Network-graded tracking audits (GA4, GTM, Meta Pixel, TikTok, Clarity, PostHog) for Claude Code.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=18.17" },
+  "scripts": {
+    "test": "node --test test/unit.test.mjs",
+    "test:e2e": "node --test test/e2e.test.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.65.2"
+  }
+}

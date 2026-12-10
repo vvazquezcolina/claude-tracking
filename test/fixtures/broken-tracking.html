@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fixture: a shop with broken tracking</title>
+<!--
+  Deliberately broken setup used by the end-to-end test and the README example.
+  Every ID here is fake. Bugs planted:
+    1. GA4 configured twice (theme snippet + a pasted "plugin" snippet) -> 2 page_view
+    2. Meta base code pasted twice -> "Duplicate Pixel ID" warning (fbevents drops the
+       repeated PageView, so the network shows whether it actually doubled)
+    3. A GTM snippet for a container that was never published -> 404
+    4. Purchase sent without transaction_id (GA4) and without eventID (Meta)
+    5. A custom GA4 parameter that needs a registered custom dimension
+    6. The "plugin" binds a second Purchase listener to the same button -> 2 Meta Purchases
+-->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TEST000001"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TEST000001');
+</script>
+
+<!-- Meta Pixel base code (theme) -->
+<script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1234567890123456');
+  fbq('track', 'PageView');
+</script>
+
+<!-- Google Tag Manager for a container that does not exist -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TEST0000');</script>
+</head>
+<body>
+  <h1>Example Shop</h1>
+  <p>Product page. Scroll and buy.</p>
+  <div style="height: 2400px"></div>
+  <button id="buy" type="button">Buy now</button>
+
+  <!-- "Plugin" that pastes the same tags again -->
+  <script>
+    gtag('config', 'G-TEST000001');
+    fbq('init', '1234567890123456');
+    fbq('track', 'PageView');
+    document.getElementById('buy').addEventListener('click', function () {
+      fbq('track', 'Purchase', { value: 49.9, currency: 'USD' });
+    });
+  </script>
+
+  <script>
+    document.getElementById('buy').addEventListener('click', function () {
+      gtag('event', 'cta_click', { cta_location: 'product_page' });
+      gtag('event', 'purchase', { value: 49.9, currency: 'USD', items: [{ item_id: 'SKU-1', price: 49.9 }] });
+      fbq('track', 'Purchase', { value: 49.9, currency: 'USD' });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "claude-tracking",
+  "description": "Network-graded tracking audits for Claude Code.",
+  "owner": {
+    "name": "Victor Vazquez",
+    "url": "https://github.com/vvazquezcolina"
+  },
+  "plugins": [
+    {
+      "name": "tracking",
+      "source": "./",
+      "description": "Audit GA4, GTM, Meta Pixel, TikTok, Clarity and PostHog from the hits that actually leave the browser.",
+      "category": "analytics",
+      "tags": ["ga4", "gtm", "meta-pixel", "analytics", "audit"]
+    }
+  ]
+}
